@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Block bots from API/assets that have no SEO value
+Disallow: /sw.js
+Disallow: /manifest.json
+
+# Sitemap location
+Sitemap: https://rentzoo.in/sitemap.xml

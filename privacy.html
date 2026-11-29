@@ -20,33 +20,39 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Rentzoo">
-  <link rel="stylesheet" href="styles.css">
+    <link rel="canonical" href="https://rentzoo.in/privacy.html">
+  <meta name="robots" content="index, follow">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Privacy Policy — Rentzoo">
+  <meta name="twitter:description" content="Privacy Policy for Rentzoo Heavy Equipment Rental Platform.">  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <!-- Navbar -->
   <nav class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="/" class="nav-logo" id="nav-logo">
-        <img src="assets/images/logo.png" alt="Rentzoo Logo">
+      <a href="/" class="nav-logo">
+        <img src="assets/images/logo.png" alt="Rentzoo Logo" width="36" height="36">
       </a>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="/">Home</a></li>
-        <li><a href="/about.html">About</a></li>
-        <li><a href="/catalog.html">Catalog</a></li>
+        <li><a href="/" >Home</a></li>
+        <li><a href="/about.html" >About</a></li>
+        <li><a href="/catalog.html" >Catalog</a></li>
         <li><a href="/index.html#why-us">Why Us</a></li>
-        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/contact.html" >Contact</a></li>
+        <li class="mobile-nav-ctas">
+          <a href="#" class="btn btn-nav-outline" onclick="event.preventDefault(); document.getElementById('waIntentModal').classList.add('active'); document.getElementById('navLinks').classList.remove('open'); document.getElementById('hamburger').classList.remove('active'); document.getElementById('navOverlay').classList.remove('active');">Register Machine</a>
+          <a href="#" class="btn btn-primary" onclick="event.preventDefault(); document.getElementById('waIntentModal').classList.add('active'); document.getElementById('navLinks').classList.remove('open'); document.getElementById('hamburger').classList.remove('active'); document.getElementById('navOverlay').classList.remove('active');">Get Equipment</a>
+        </li>
       </ul>
 
       <div class="nav-right">
-        <a href="#" class="btn btn-nav-outline nav-cta-btn" onclick="event.preventDefault(); document.getElementById('waIntentModal').classList.add('active');">
-          Register Machine
-        </a>
-        <a href="#" class="btn btn-primary nav-cta-btn" id="nav-whatsapp-btn" onclick="event.preventDefault(); document.getElementById('waIntentModal').classList.add('active');">
-          Get Equipment
-        </a>
-        <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+        <a href="#" class="btn btn-nav-outline nav-cta-btn nav-cta-desktop" onclick="event.preventDefault(); document.getElementById('waIntentModal').classList.add('active');">Register Machine</a>
+        <a href="#" class="btn btn-primary nav-cta-btn nav-cta-desktop" onclick="event.preventDefault(); document.getElementById('waIntentModal').classList.add('active');">Get Equipment</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
       </div>
