@@ -326,6 +326,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   letter-spacing: -.01em;
 }
 
+/* Buttons inside nav drawer must NOT be styled as plain nav links */
+.nav-links li a.btn {
+  color: inherit; /* let btn-primary / btn-nav-outline define the colour */
+}
+
 .nav-links li a:active {
   background: var(--gray-2);
 }
@@ -357,6 +362,25 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-size: 1rem;
   padding: 15px 20px;
   border-radius: 12px;
+}
+
+/* Restore correct button text/bg colours — overrides .nav-links li a { color } */
+.mobile-nav-ctas .btn-primary {
+  background: var(--black) !important;
+  color: var(--white) !important;
+}
+.mobile-nav-ctas .btn-primary:hover {
+  background: var(--gray-7) !important;
+  color: var(--white) !important;
+}
+.mobile-nav-ctas .btn-nav-outline {
+  background: transparent !important;
+  color: var(--black) !important;
+  border: 2px solid var(--black) !important;
+}
+.mobile-nav-ctas .btn-nav-outline:hover {
+  background: var(--black) !important;
+  color: var(--gold) !important;
 }
 
 /* ---- MOBILE NAV RIGHT SIDE (hamburger only on mobile) ---- */
