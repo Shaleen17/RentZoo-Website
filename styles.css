@@ -240,12 +240,13 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   position: fixed;
   top: 0; left: 0;
   width: 100%;
-  z-index: 900;
-  background: rgba(255,255,255,.97);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  z-index: 1000;
+  background: #ffffff;
   border-bottom: 1px solid var(--gray-2);
   box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+  /* NO backdrop-filter here — it creates a stacking context that traps
+     child z-indexes and causes the mobile nav drawer to appear blurry
+     behind the overlay. Desktop re-adds it in the media query below. */
 }
 
 .nav-inner {
@@ -287,10 +288,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   gap: 0;
   padding: 8px 16px 32px;
   margin: 0;
-  z-index: 950;
+  z-index: 1050;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  isolation: isolate;
 
   /* Slide + fade animation */
   transform: translateX(100%);
@@ -431,7 +431,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   inset: 0;
   top: 64px;
   background: rgba(0,0,0,0.5);
-  z-index: 940;
+  z-index: 980;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -1429,6 +1429,14 @@ a.footer-contact-row:hover { color: var(--white); }
    ================================================ */
 @media (min-width: 900px) {
   .section-white, .section-gray { padding: 100px 0; }
+
+  /* Restore glass effect on desktop — safe here because on desktop the
+     nav drawer is hidden, so stacking context does not cause blur issues */
+  .navbar {
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
 
   .nav-inner { height: 66px; }
   .nav-logo img { height: 46px; }
