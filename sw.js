@@ -2,22 +2,23 @@
 // Rentzoo Service Worker — PWA Offline Support
 // ================================================
 
-const CACHE_NAME = 'rentzoo-v2';
-const OFFLINE_URL = '/';
+const CACHE_NAME = 'rentzoo-v3';
+const OFFLINE_URL = './index.html';
 
 // Core assets to pre-cache on install
 const PRECACHE_ASSETS = [
-  '/',
-  '/about',
-  '/catalog',
-  '/contact',
-  '/styles.css',
-  '/script.js',
-  '/assets/images/logo.png',
-  '/assets/images/favicon.png',
-  '/assets/icons/icon-192x192.png',
-  '/assets/icons/icon-512x512.png',
-  '/manifest.json'
+  './',
+  './index.html',
+  './about.html',
+  './catalog.html',
+  './contact.html',
+  './styles.css',
+  './script.js',
+  './assets/images/logo.png',
+  './assets/images/favicon.png',
+  './assets/icons/icon-192x192.png',
+  './assets/icons/icon-512x512.png',
+  './manifest.json'
 ];
 
 // Install — precache core shell
@@ -63,9 +64,11 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          // Cache successful responses
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          // Cache successful responses only (avoid caching 404s or redirects)
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
           return response;
         })
         .catch(() => {
